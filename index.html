@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HubSpot integration – Components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6F7F9;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#1B2230}
+.page{padding:40px 24px 64px}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:32px}
+section{display:flex;flex-direction:column;gap:12px}
+.sec-head{display:flex;gap:8px;align-items:center}
+h3{margin:0;font-size:15px;font-weight:600}
+.help{position:relative;display:inline-flex}
+.help button{width:28px;height:28px;margin-left:-4px;padding:0;border:none;border-radius:50%;background:transparent;color:#586072;display:inline-flex;align-items:center;justify-content:center;cursor:help}
+.tip{position:absolute;top:calc(100% + 6px);left:-12px;z-index:20;width:280px;background:#1B2230;color:#fff;font-size:13px;line-height:18px;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(16,24,40,.18);display:none}
+.help:hover .tip,.help:focus-within .tip{display:block}
+.card{background:#fff;border:1px solid #E3E6EB;border-radius:12px}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:20px 24px}
+.row+.row{border-top:1px solid #EBEDF1}
+.icon{width:40px;height:40px;border-radius:10px;background:#EEF3FD;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.text{flex:999 1 380px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.name-line{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.name{font-size:15px;font-weight:600}
+code{font-family:'SF Mono',Menlo,Consolas,monospace;font-size:12px;color:#4A5263;background:#F1F3F6;border:1px solid #E3E6EB;border-radius:4px;padding:1px 6px}
+.desc{margin:0;font-size:14px;color:#3E4757;line-height:20px}
+.actions{display:flex;gap:16px;align-items:center;margin-left:auto}
+.switch{width:44px;height:26px;border-radius:999px;border:none;background:#8A93A3;padding:3px;display:flex;justify-content:flex-start;cursor:pointer}
+.switch[aria-checked="true"]{background:#1F8A4C;justify-content:flex-end}
+.switch span{width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.2)}
+.brand{flex:1 1 100%;padding-left:56px;display:flex;flex-direction:column;gap:6px}
+.brand[hidden]{display:none}
+.brand-label{font-size:13px;font-weight:500}
+.field{position:relative;width:440px;max-width:100%}
+.box{min-height:40px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid #CDD2DA;border-radius:8px;background:#fff;padding:5px 4px 5px 6px}
+.field.open .box{border-color:#1A5FD0}
+.chip{display:inline-flex;align-items:center;gap:2px;height:28px;padding:0 2px 0 10px;border-radius:6px;background:#EEF3FD;color:#1A4FAF;font-size:13px;font-weight:500}
+.chip button{width:24px;height:24px;padding:0;border:none;border-radius:4px;background:transparent;color:#1A4FAF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.trigger{flex:1 1 40px;min-width:40px;height:28px;display:flex;align-items:center;border:none;background:transparent;color:#586072;font:inherit;font-size:14px;padding:0 6px;cursor:pointer;text-align:left}
+.clear{height:28px;padding:0 8px;border:none;border-radius:6px;background:transparent;color:#1A5FD0;font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
+.divider{width:1px;height:20px;background:#E3E6EB}
+.chev{width:28px;height:28px;padding:0;border:none;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.menu{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;background:#fff;border:1px solid #E3E6EB;border-radius:10px;box-shadow:0 10px 28px rgba(16,24,40,.14);padding:6px;display:flex;flex-direction:column}
+.menu.up{top:auto;bottom:calc(100% + 4px)}
+.menu label{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:6px;font-size:14px;cursor:pointer}
+.menu label:hover{background:#F6F7F9}
+.menu label.all{font-weight:500;border-bottom:1px solid #EBEDF1;border-radius:6px 6px 0 0}
+.menu input{width:16px;height:16px;margin:0;accent-color:#1A5FD0}
+.brand-help{margin:0;font-size:12px;color:#586072;line-height:18px}
+.field.invalid .box{border-color:#D92D20;box-shadow:0 0 0 3px rgba(217,45,32,.12)}
+.field.invalid.open .box{border-color:#1A5FD0;box-shadow:none}
+.brand-error{margin:0;display:flex;gap:6px;align-items:center;font-size:12px;font-weight:500;color:#B42318;line-height:18px}
+.page{min-height:100vh;display:flex;flex-direction:column;padding-bottom:0}
+.wrap{width:100%;padding-bottom:40px}
+.banner-wrap{position:sticky;bottom:0;margin-top:auto;z-index:40;width:100%;max-width:1040px;margin-left:auto;margin-right:auto;padding-bottom:16px}
+.banner{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:#fff;border:1px solid #E3E6EB;border-radius:10px;box-shadow:0 -4px 24px rgba(16,24,40,.10);padding:16px 24px}
+.banner p{margin:0;font-size:15px}
+.banner .btns{display:flex;gap:12px}
+.btn{height:40px;min-width:112px;padding:0 20px;border-radius:8px;font:inherit;font-size:15px;cursor:pointer}
+.btn-cancel{border:1px solid #A9B0BC;background:#fff;color:#3E4757;font-weight:500}
+.btn-save{border:none;background:#1A6AE0;color:#fff;font-weight:600}
+@media (max-width:560px){.brand{padding-left:0}}
+</style>
+</head>
+<body>
+<div class="page"><div class="wrap" id="app"></div><div class="banner-wrap" id="banner" hidden><div class="banner" role="region" aria-label="Unsaved changes"><p>Would you like to save the changes?</p><div class="btns"><button type="button" class="btn btn-cancel" id="cancel">Cancel</button><button type="button" class="btn btn-save" id="save">Save</button></div></div></div></div>
+<script>
+(function () {
+  var ICONS = {
+    widget: '<rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M15 4v16"></path><path d="M17.5 9h1M17.5 12h1"></path>',
+    find: '<circle cx="11" cy="11" r="6"></circle><path d="m20 20-4.5-4.5"></path>',
+    add: '<rect x="4" y="4" width="16" height="16" rx="3"></rect><path d="M12 8v8M8 12h8"></path>',
+    update: '<path d="M4 20h4L19 9l-4-4L4 16v4Z"></path><path d="m13.5 6.5 4 4"></path>',
+    form: '<path d="M6 3h9l4 4v14H6V3Z"></path><path d="M9 11h7M9 15h7M9 7h3"></path>'
+  };
+  var BRANDS = [
+    { value: 'zylker-retail', label: 'Zylker Retail' },
+    { value: 'zylker-travel', label: 'Zylker Travel' },
+    { value: 'zylker-health', label: 'Zylker Health' },
+    { value: 'zylker-finance', label: 'Zylker Finance' }
+  ];
+  var SECTIONS = [
+    { title: 'Conversation widget', blurb: 'What your operators see in the chat window.', items: [
+      { id: 'widget', icon: 'widget', name: 'HubSpot panel', api: '', desc: 'Shows the deals and tickets linked to this visitor right beside the chat, so operators have context without switching tabs.', brandHelp: 'The panel shows in chats for the selected brands only.' }
+    ] },
+    { title: 'Plug actions', blurb: 'Actions your Zobot can run in HubSpot during a chat. Add them to a bot flow in the bot builder.', items: [
+      { id: 'find', icon: 'find', name: 'Find a deal or ticket', api: 'FindInHubSpot', desc: 'Looks up an existing HubSpot deal or ticket, for example to share an order or case status with the visitor.' },
+      { id: 'add', icon: 'add', name: 'Create a deal or ticket', api: 'AddToHubSpot', desc: 'Creates a new HubSpot deal or ticket from the details the visitor shares in the chat.' },
+      { id: 'update', icon: 'update', name: 'Update a deal or ticket', api: 'UpdateInHubSpot', desc: 'Changes the stage, owner or other fields on an existing HubSpot deal or ticket.' }
+    ] },
+    { title: 'Forms', blurb: 'Send what visitors type into SalesIQ forms straight to HubSpot.', items: [
+      { id: 'form', icon: 'form', name: 'Sync form submissions', api: '', desc: 'Creates or updates a HubSpot deal or ticket each time a visitor submits a form.', brandHelp: 'Form submissions from the selected brands sync to HubSpot.' }
+    ] }
+  ];
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  var saved = { on: { widget: false, find: true, add: true, update: true, form: true }, brand: { widget: [], form: ['zylker-retail'] } };
+  var state = { on: clone(saved.on), brand: clone(saved.brand), menu: null, menuUp: false };
+  var banner = document.getElementById('banner');
+  function sig(o, b) { return JSON.stringify({ o: o, b: Object.keys(b).sort().map(function (k) { return [k, b[k].slice().sort()]; }) }); }
+  function isDirty() { return sig(state.on, state.brand) !== sig(saved.on, saved.brand); }
+  function hasErrors() { return ['widget', 'form'].some(function (k) { return state.on[k] && state.brand[k].length === 0; }); }
+  document.getElementById('cancel').addEventListener('click', function () { state.on = clone(saved.on); state.brand = clone(saved.brand); state.menu = null; render(); });
+  document.getElementById('save').addEventListener('click', function () { if (hasErrors()) return; saved = { on: clone(state.on), brand: clone(state.brand) }; state.menu = null; render(); });
+  var app = document.getElementById('app');
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function svg(paths, color, size) { return '<svg aria-hidden="true" width="' + (size || 20) + '" height="' + (size || 20) + '" viewBox="0 0 24 24" fill="none" stroke="' + (color || '#1A5FD0') + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg>'; }
+  var Q = '<circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"></path><path d="M12 17h.01"></path>';
+  var X = '<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"></path></svg>';
+  var CHEV = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#586072" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg>';
+
+  function brandField(it) {
+    var sel = state.brand[it.id], open = state.menu === it.id, n = sel.length, bad = state.on[it.id] && n === 0;
+    var h = '<div class="brand"' + (state.on[it.id] ? '' : ' hidden') + '>';
+    h += '<span class="brand-label" id="bl-' + it.id + '">Brands</span>';
+    h += '<div class="field' + (open ? ' open' : '') + (bad ? ' invalid' : '') + '" data-field="' + it.id + '"><div class="box">';
+    BRANDS.forEach(function (b) {
+      if (sel.indexOf(b.value) !== -1) h += '<span class="chip">' + esc(b.label) + '<button type="button" data-act="remove" data-id="' + it.id + '" data-val="' + b.value + '" aria-label="Remove ' + esc(b.label) + '">' + X + '</button></span>';
+    });
+    h += '<button type="button" class="trigger" data-act="menu" data-id="' + it.id + '" aria-haspopup="listbox" aria-expanded="' + open + '" aria-invalid="' + bad + '" aria-describedby="msg-' + it.id + '" aria-label="' + (n ? 'Add or remove brands' : 'Select brands') + '">' + (n ? '' : 'Select brands') + '</button>';
+    if (n) h += '<button type="button" class="clear" data-act="clear" data-id="' + it.id + '" aria-label="Clear all selected brands">Clear all</button><span class="divider" aria-hidden="true"></span>';
+    h += '<button type="button" class="chev" tabindex="-1" aria-hidden="true" data-act="menu" data-id="' + it.id + '">' + CHEV + '</button></div>';
+    if (open) {
+      h += '<div class="menu' + (state.menuUp ? ' up' : '') + '" role="listbox" aria-multiselectable="true" aria-labelledby="bl-' + it.id + '">';
+      h += '<label class="all"><input type="checkbox" data-act="all" data-id="' + it.id + '"' + (n === BRANDS.length ? ' checked' : '') + '>All brands</label>';
+      BRANDS.forEach(function (b) {
+        h += '<label><input type="checkbox" data-act="pick" data-id="' + it.id + '" data-val="' + b.value + '"' + (sel.indexOf(b.value) !== -1 ? ' checked' : '') + '>' + esc(b.label) + '</label>';
+      });
+      h += '</div>';
+    }
+    h += '</div>' + (bad ? '<p class="brand-error" id="msg-' + it.id + '"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5"></path><path d="M12 16.5h.01"></path></svg>Select at least one brand.</p>' : '<p class="brand-help" id="msg-' + it.id + '">' + esc(it.brandHelp) + '</p>') + '</div>';
+    return h;
+  }
+
+  function render() {
+    var focusAct = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.act + '|' + document.activeElement.dataset.id + '|' + (document.activeElement.dataset.val || '') : null;
+    var h = '';
+    SECTIONS.forEach(function (s) {
+      h += '<section><div class="sec-head"><h3>' + esc(s.title) + '</h3><span class="help"><button type="button" aria-label="About ' + esc(s.title) + '">' + svg(Q, 'currentColor', 16) + '</button><span class="tip" role="tooltip">' + esc(s.blurb) + '</span></span></div><div class="card">';
+      s.items.forEach(function (it) {
+        var on = state.on[it.id];
+        h += '<div class="row"><div class="icon" aria-hidden="true">' + svg(ICONS[it.icon]) + '</div>';
+        h += '<div class="text"><div class="name-line"><span class="name">' + esc(it.name) + '</span>' + (it.api ? '<code title="Name used in the bot builder">' + esc(it.api) + '</code>' : '') + '</div><p class="desc">' + esc(it.desc) + '</p></div>';
+        h += '<div class="actions"><button type="button" class="switch" role="switch" aria-checked="' + on + '" aria-label="' + esc(it.name) + '" data-act="toggle" data-id="' + it.id + '"><span></span></button></div>';
+        if (it.brandHelp) h += brandField(it);
+        h += '</div>';
+      });
+      h += '</div></section>';
+    });
+    app.innerHTML = h;
+    banner.hidden = !isDirty();
+    if (focusAct) {
+      var p = focusAct.split('|');
+      var sel = '[data-act="' + p[0] + '"][data-id="' + p[1] + '"]' + (p[2] ? '[data-val="' + p[2] + '"]' : '');
+      var el = app.querySelector(sel); if (el) el.focus();
+    }
+  }
+
+  function setBrands(id, vals) { state.brand[id] = vals; render(); }
+
+  app.addEventListener('click', function (e) {
+    var t = e.target.closest('button[data-act]'); if (!t) return;
+    var id = t.dataset.id, act = t.dataset.act;
+    if (act === 'toggle') { state.on[id] = !state.on[id]; if (!state.on[id] && state.menu === id) state.menu = null; render(); }
+    else if (act === 'menu') {
+      if (state.menu === id) { state.menu = null; render(); return; }
+      var r = t.closest('[data-field]').getBoundingClientRect();
+      var bannerH = banner.hidden ? 96 : banner.getBoundingClientRect().height;
+      var below = window.innerHeight - bannerH - r.bottom;
+      state.menuUp = below < 230 && r.top > below;
+      state.menu = id; render();
+    }
+    else if (act === 'clear') setBrands(id, []);
+    else if (act === 'remove') setBrands(id, state.brand[id].filter(function (v) { return v !== t.dataset.val; }));
+  });
+  app.addEventListener('change', function (e) {
+    var t = e.target, id = t.dataset.id;
+    if (t.dataset.act === 'all') setBrands(id, t.checked ? BRANDS.map(function (b) { return b.value; }) : []);
+    else if (t.dataset.act === 'pick') {
+      var cur = state.brand[id], v = t.dataset.val;
+      setBrands(id, t.checked ? cur.concat([v]) : cur.filter(function (x) { return x !== v; }));
+    }
+  });
+  function outside(e) {
+    if (state.menu == null) return;
+    if (e.target.closest && e.target.closest('[data-field]')) return;
+    state.menu = null; render();
+  }
+  document.addEventListener('mousedown', outside);
+  document.addEventListener('touchstart', outside);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.menu != null) { var id = state.menu; state.menu = null; render(); var b = app.querySelector('.trigger[data-id="' + id + '"]'); if (b) b.focus(); } });
+  render();
+})();
+</script>
+</body>
+</html>
